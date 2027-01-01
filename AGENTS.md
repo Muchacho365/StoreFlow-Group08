@@ -1,17 +1,13 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# StoreFlow — AI & Team Coding Rules (Laravel Edition)
 
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+- Stack: PHP 8.2+, Laravel 11/12, Blade Templates, Tailwind CSS, Vite (`pnpm`), MySQL/MariaDB.
+- Multi-tenancy rule: ALWAYS scope tenant-owned models with the `BelongsToBusiness` trait using
+  `auth()->user()->business_id` — NEVER trust `business_id` from request inputs or URL parameters.
+- Security: Protect every route/controller action with `CheckPermission` (`hasPermission($user-
+    > role, 'PERMISSION_NAME')`).
+- Transactions: Any operation changing multiple tables (sales, stock receiving, adjustments)
+  MUST run inside `DB::transaction(function () { ... })` so errors roll back cleanly.
+- Costs: `sale_items` must store `unit_cost_snapshot` at sale time so later price edits never
+  alter historical Profit & Loss reports.
+- Stock: Never let `products.quantity` drop below `0`. Log every stock change in
+  `stock_movements`.
