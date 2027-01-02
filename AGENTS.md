@@ -145,8 +145,9 @@ Always confirm exact columns in the matching file under `database/migrations/` b
   - `SFLOW-17` — Tenant-scoped `Category` model, `CATEGORY_VIEW`/`CATEGORY_MANAGE`-protected category CRUD routes, category forms/list, per-business name uniqueness and slug generation, and `CategoryManagementTest` coverage.
   - `SFLOW-18` — Tenant-scoped `Product` model and `PRODUCT_VIEW`/`PRODUCT_MANAGE`-protected product CRUD, business-scoped normalized SKU validation, category assignment, reorder levels, and history-safe deletion; stock quantity remains managed by stock workflows. Covered by `ProductManagementTest`.
   - `SFLOW-22` — Tenant-scoped `Supplier` model, `SUPPLIER_VIEW`/`SUPPLIER_MANAGE`-protected supplier directory CRUD, contact details and active status, and deletion protection for suppliers referenced by products or purchases. Covered by `SupplierManagementTest`.
+  - `SFLOW-23` — Tenant-scoped `Purchase`, `PurchaseItem`, and `StockMovement` models; `PURCHASE_VIEW`/`PURCHASE_CREATE`-protected receipt history and receiving routes; atomic stock receipt, purchase line totals, product cost update, and purchase-linked stock movement ledger. Covered by `PurchaseReceivingTest`.
 - **Not Yet Implemented (do NOT assume these exist):**
-  - Domain models (`Customer`, `Purchase`, `PurchaseItem`, `Sale`, `SaleItem`, `StockMovement`, `Expense`, `Payment`, `Notification`)
+  - Domain models (`Customer`, `Sale`, `SaleItem`, `Expense`, `Payment`, `Notification`)
   - Feature controllers, named routes (sidebar items render disabled `"Soon"` states until routes exist), and module Blade pages
 
 ---
