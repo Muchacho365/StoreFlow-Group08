@@ -138,11 +138,12 @@ Always confirm exact columns in the matching file under `database/migrations/` b
   - `SFLOW-36` — Laravel 12 base project setup
   - `SFLOW-11` — `.env.example` MySQL defaults + 16-table core schema migrations (`database/migrations/2027_01_01_000001`–`000016`)
   - `SFLOW-12` — `App\Models\Concerns\BelongsToBusiness`, `App\Models\Business`, `App\Models\Role`, `User` tenant fields/relations/`hasPermission()`, `Database\Seeders\RoleSeeder` (wired into `DatabaseSeeder`), and `tests/Feature/TenantIsolationAndRolesTest.php`
+  - `SFLOW-13` — Responsive Blade app layout shell (`<x-layouts.app>`), role-aware `<x-sidebar>`, `<x-nav-icon>`, `<x-flash-messages>`, canonical `config/navigation.php`, vanilla JS drawer/menu interactions in `resources/js/app.js`, and `tests/Feature/AppLayoutSidebarTest.php`
 - **Not Yet Implemented (do NOT assume these exist):**
   - `CheckPermission` middleware (alias not yet registered in `bootstrap/app.php`)
   - Auth controllers, registration/login routes, and views
   - Domain models (`Branch`, `Category`, `Supplier`, `Product`, `Customer`, `Purchase`, `PurchaseItem`, `Sale`, `SaleItem`, `StockMovement`, `Expense`, `Payment`, `Notification`)
-  - Application layout, controllers, and Blade pages
+  - Feature controllers, named routes (sidebar items render disabled `"Soon"` states until routes exist), and module Blade pages
 
 ---
 
