@@ -142,8 +142,9 @@ Always confirm exact columns in the matching file under `database/migrations/` b
   - `SFLOW-14` — `App\Models\Branch` (`BelongsToBusiness`), `Business::branches()`/`User::branch()`, `App\Http\Controllers\Auth\RegisteredBusinessController`, `<x-layouts.guest>`, `GET`/`POST /register` (`resources/views/auth/register.blade.php`), and `tests/Feature/BusinessRegistrationTest.php`
   - `SFLOW-15` — `AuthenticatedSessionController`, login/logout routes and views, authenticated dashboard, login throttling, session regeneration/invalidation, and authentication feature tests.
   - `SFLOW-16` — `CheckPermission` middleware (`permission` alias), `USER_MANAGE`-protected staff account routes, tenant-scoped staff CRUD/status management, and `StaffManagementTest` coverage.
+  - `SFLOW-17` — Tenant-scoped `Category` model, `CATEGORY_VIEW`/`CATEGORY_MANAGE`-protected category CRUD routes, category forms/list, per-business name uniqueness and slug generation, and `CategoryManagementTest` coverage.
 - **Not Yet Implemented (do NOT assume these exist):**
-  - Domain models (`Category`, `Supplier`, `Product`, `Customer`, `Purchase`, `PurchaseItem`, `Sale`, `SaleItem`, `StockMovement`, `Expense`, `Payment`, `Notification`)
+  - Domain models (`Supplier`, `Product`, `Customer`, `Purchase`, `PurchaseItem`, `Sale`, `SaleItem`, `StockMovement`, `Expense`, `Payment`, `Notification`)
   - Feature controllers, named routes (sidebar items render disabled `"Soon"` states until routes exist), and module Blade pages
 
 ---
