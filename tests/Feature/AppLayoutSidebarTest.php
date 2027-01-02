@@ -188,7 +188,7 @@ class AppLayoutSidebarTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('aria-current="page"', false);
-        $response->assertSee('/__test-dashboard', false);
+        $response->assertSee('/dashboard', false);
         $response->assertSee('Product saved successfully.');
     }
 }

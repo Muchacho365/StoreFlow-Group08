@@ -140,9 +140,9 @@ Always confirm exact columns in the matching file under `database/migrations/` b
   - `SFLOW-12` — `App\Models\Concerns\BelongsToBusiness`, `App\Models\Business`, `App\Models\Role`, `User` tenant fields/relations/`hasPermission()`, `Database\Seeders\RoleSeeder` (wired into `DatabaseSeeder`), and `tests/Feature/TenantIsolationAndRolesTest.php`
   - `SFLOW-13` — Responsive Blade app layout shell (`<x-layouts.app>`), role-aware `<x-sidebar>`, `<x-nav-icon>`, `<x-flash-messages>`, canonical `config/navigation.php`, vanilla JS drawer/menu interactions in `resources/js/app.js`, and `tests/Feature/AppLayoutSidebarTest.php`
   - `SFLOW-14` — `App\Models\Branch` (`BelongsToBusiness`), `Business::branches()`/`User::branch()`, `App\Http\Controllers\Auth\RegisteredBusinessController`, `<x-layouts.guest>`, `GET`/`POST /register` (`resources/views/auth/register.blade.php`), and `tests/Feature/BusinessRegistrationTest.php`
+  - `SFLOW-15` — `AuthenticatedSessionController`, login/logout routes and views, authenticated dashboard, login throttling, session regeneration/invalidation, and authentication feature tests.
 - **Not Yet Implemented (do NOT assume these exist):**
   - `CheckPermission` middleware (alias not yet registered in `bootstrap/app.php`)
-  - Login/logout controllers and routes
   - Domain models (`Category`, `Supplier`, `Product`, `Customer`, `Purchase`, `PurchaseItem`, `Sale`, `SaleItem`, `StockMovement`, `Expense`, `Payment`, `Notification`)
   - Feature controllers, named routes (sidebar items render disabled `"Soon"` states until routes exist), and module Blade pages
 
