@@ -143,8 +143,9 @@ Always confirm exact columns in the matching file under `database/migrations/` b
   - `SFLOW-15` — `AuthenticatedSessionController`, login/logout routes and views, authenticated dashboard, login throttling, session regeneration/invalidation, and authentication feature tests.
   - `SFLOW-16` — `CheckPermission` middleware (`permission` alias), `USER_MANAGE`-protected staff account routes, tenant-scoped staff CRUD/status management, and `StaffManagementTest` coverage.
   - `SFLOW-17` — Tenant-scoped `Category` model, `CATEGORY_VIEW`/`CATEGORY_MANAGE`-protected category CRUD routes, category forms/list, per-business name uniqueness and slug generation, and `CategoryManagementTest` coverage.
+  - `SFLOW-18` — Tenant-scoped `Product` model and `PRODUCT_VIEW`/`PRODUCT_MANAGE`-protected product CRUD, business-scoped normalized SKU validation, category assignment, reorder levels, and history-safe deletion; stock quantity remains managed by stock workflows. Covered by `ProductManagementTest`.
 - **Not Yet Implemented (do NOT assume these exist):**
-  - Domain models (`Supplier`, `Product`, `Customer`, `Purchase`, `PurchaseItem`, `Sale`, `SaleItem`, `StockMovement`, `Expense`, `Payment`, `Notification`)
+  - Domain models (`Supplier`, `Customer`, `Purchase`, `PurchaseItem`, `Sale`, `SaleItem`, `StockMovement`, `Expense`, `Payment`, `Notification`)
   - Feature controllers, named routes (sidebar items render disabled `"Soon"` states until routes exist), and module Blade pages
 
 ---
