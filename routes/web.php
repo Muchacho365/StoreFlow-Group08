@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredBusinessController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,18 @@ Route::middleware('auth')->group(function () {
         ->middleware('permission:DASHBOARD_VIEW')
         ->name('dashboard');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+    Route::middleware('permission:CATEGORY_VIEW')->group(function () {
+        Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    });
+
+    Route::middleware('permission:CATEGORY_MANAGE')->group(function () {
+        Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
+        Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+        Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->whereNumber('category')->name('categories.edit');
+        Route::put('/categories/{category}', [CategoryController::class, 'update'])->whereNumber('category')->name('categories.update');
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->whereNumber('category')->name('categories.destroy');
+    });
 
     Route::middleware('permission:USER_MANAGE')->group(function () {
         Route::get('/staff', [StaffController::class, 'index'])->name('users.index');
