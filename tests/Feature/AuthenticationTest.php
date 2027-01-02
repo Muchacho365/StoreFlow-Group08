@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Role;
 use App\Models\User;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -16,16 +18,21 @@ class AuthenticationTest extends TestCase
         parent::setUp();
 
         $this->withoutVite();
+        $this->seed(RoleSeeder::class);
     }
 
     private function makeUser(string $email = 'owner@storeflow.test', bool $active = true): User
     {
-        return User::create([
+        $user = new User([
             'name' => 'Store Owner',
             'email' => $email,
             'password' => 'StrongPass123!',
             'is_active' => $active,
         ]);
+        $user->role_id = Role::where('name', Role::OWNER)->value('id');
+        $user->save();
+
+        return $user;
     }
 
     public function test_login_page_renders_and_links_to_registration(): void
@@ -102,6 +109,20 @@ class AuthenticationTest extends TestCase
             ->assertSessionHasErrors('email');
 
         $this->assertGuest();
+    }
+
+    public function test_authenticated_user_without_dashboard_permission_is_forbidden(): void
+    {
+        $user = User::create([
+            'name' => 'Unassigned User',
+            'email' => 'unassigned@storeflow.test',
+            'password' => 'StrongPass123!',
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertForbidden();
     }
 
     public function test_dashboard_requires_an_authenticated_session(): void
