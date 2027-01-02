@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredBusinessController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,18 @@ Route::middleware('auth')->group(function () {
         ->middleware('permission:DASHBOARD_VIEW')
         ->name('dashboard');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+    Route::middleware('permission:PRODUCT_VIEW')->group(function () {
+        Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    });
+
+    Route::middleware('permission:PRODUCT_MANAGE')->group(function () {
+        Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+        Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+        Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->whereNumber('product')->name('products.edit');
+        Route::put('/products/{product}', [ProductController::class, 'update'])->whereNumber('product')->name('products.update');
+        Route::delete('/products/{product}', [ProductController::class, 'destroy'])->whereNumber('product')->name('products.destroy');
+    });
 
     Route::middleware('permission:CATEGORY_VIEW')->group(function () {
         Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
