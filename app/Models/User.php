@@ -64,6 +64,11 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class);
+    }
+
     public function hasPermission(string $permission): bool
     {
         return $this->role?->hasPermission($permission) ?? false;
