@@ -48,7 +48,7 @@ class BusinessRegistrationTest extends TestCase
             'password_confirmation' => 'StrongPass123!',
         ]);
 
-        $response->assertRedirect(url('/'));
+        $response->assertRedirect(route('dashboard'));
         $response->assertSessionHas('success', 'Your business account has been created.');
 
         $business = Business::where('slug', 'takoradi-mart-ltd')->first();
@@ -203,6 +203,6 @@ class BusinessRegistrationTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('register'))
-            ->assertRedirect('/');
+            ->assertRedirect(route('dashboard'));
     }
 }
